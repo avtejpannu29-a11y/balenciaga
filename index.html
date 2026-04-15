@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIL | Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '887370910855969'); 
+    fbq('track', 'PageView');
+    </script>
+
+    <style>
+        :root { --red: #ff0000; --blue: #00d2ff; }
+        body { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; background: #000; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        .card { background: rgba(10, 10, 10, 0.95); width: 85%; max-width: 400px; border-radius: 35px; padding: 45px 25px; text-align: center; border: 1px solid #1a1a1a; }
+        .profile-border { width: 140px; height: 140px; margin: 0 auto 25px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--red), var(--blue)); box-shadow: 0 0 30px rgba(255, 0, 0, 0.3); }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #000; display: block; }
+        h1 { font-weight: 900; font-size: 32px; margin: 0; text-transform: uppercase; letter-spacing: 2px; color: #fff; }
+        .sub-text { color: var(--red); font-size: 14px; font-weight: 700; margin: 8px 0 30px; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .cta-button {
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(90deg, #ff0000 0%, #00d2ff 100%);
+            color: #000; text-decoration: none; font-weight: 900; font-size: 20px;
+            padding: 20px 0; border-radius: 50px; width: 100%; border: none;
+            cursor: pointer; text-transform: uppercase; position: relative; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .cta-button::after {
+            content: ''; position: absolute; top: -50%; left: -150%; width: 50%; height: 200%;
+            background: rgba(255, 255, 255, 0.4); transform: rotate(30deg); animation: light-swipe 3s infinite;
+        }
+        @keyframes light-swipe { 100% { left: 150%; } }
+        
+        .features { display: flex; justify-content: space-around; margin-top: 30px; font-size: 10px; font-weight: 600; color: #444; text-transform: uppercase; }
+        .feature-item span { color: var(--blue); display: block; font-size: 14px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="profile-border">
+            <img src="https://i.ibb.co/NPjHmg2/image.jpg" alt="DEVIL" class="profile-img">
+        </div>
+        <h1>DEVIL</h1>
+        <p class="sub-text">Exclusive Private Access</p>
+
+        <button id="joinBtn" class="cta-button">
+            🚀 JOIN TELEGRAM
+        </button>
+
+        <div class="features">
+            <div class="feature-item"><span>99%</span> Accuracy</div>
+            <div class="feature-item"><span>Free</span> Access</div>
+            <div class="feature-item"><span>24/7</span> Updates</div>
+        </div>
+    </div>
+
+    <script>
+        // We hide the link in a variable that isn't built until 2 seconds after load
+        let securePath = "";
+        
+        setTimeout(() => {
+            const p = "https://t.me/";
+            const s = ["+", "0", "o", "O", "R", "f", "o", "r", "_", "t", "9", "g", "0", "M", "m", "N", "l"].join("");
+            securePath = p + s;
+        }, 2000); // 2 second delay before the link even exists in the code memory
+
+        document.getElementById('joinBtn').onclick = function() {
+            // Track the Subscribe event
+            fbq('track', 'Subscribe');
+
+            this.innerHTML = "CONNECTING...";
+            this.style.opacity = "0.7";
+
+            // If a human clicks too fast (before 2s), we build it immediately
+            if(!securePath) {
+                const p = "https://t.me/";
+                const s = ["+", "0", "o", "O", "R", "f", "o", "r", "_", "t", "9", "g", "0", "M", "m", "N", "l"].join("");
+                securePath = p + s;
+            }
+
+            // Small delay to ensure Pixel records before jumping
+            setTimeout(() => {
+                window.location.href = securePath;
+            }, 800);
+        };
+    </script>
+
+</body>
+</html>
